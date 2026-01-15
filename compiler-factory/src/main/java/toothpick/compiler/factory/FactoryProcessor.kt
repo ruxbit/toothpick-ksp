@@ -89,33 +89,33 @@ class FactoryProcessor(
     processorOptions, codeGenerator, logger
 ) {
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        val supportedAnnotationTypes: Set<KSClassDeclaration> =
-            options.supportedAnnotationTypes
-                .mapNotNull { className -> resolver.getClassDeclarationByName(className) }
-                .toSet()
-
-        createFactoriesForClassesAnnotatedWithInjectConstructor(resolver)
-            .plus(createFactoriesForClassesWithInjectAnnotatedConstructors(resolver))
-            .plus(createFactoriesForClassesAnnotatedWith(resolver, ProvidesSingleton::class.qualifiedName!!))
-            .plus(createFactoriesForClassesWithInjectAnnotatedFields(resolver))
-            .plus(createFactoriesForClassesWithInjectAnnotatedMethods(resolver))
-            .plus(createFactoriesForClassesAnnotatedWithScopeAnnotations(resolver, supportedAnnotationTypes))
-            .distinctBy { target -> target.sourceClass }
-            .forEach { target ->
-                val factoryGenerator = FactoryGenerator(target)
-                writeToFile(
-                    tpCodeGenerator = factoryGenerator,
-                    fileDescription = "Factory for type ${target.sourceClass.qualifiedName?.asString()}"
-                )
-
-                if (options.verboseLogging) {
-                    logger.info(
-                        "%s generated class %s",
-                        factoryGenerator.sourceClassName.toString(),
-                        factoryGenerator.generatedClassName.toString()
-                    )
-                }
-            }
+//        val supportedAnnotationTypes: Set<KSClassDeclaration> =
+//            options.supportedAnnotationTypes
+//                .mapNotNull { className -> resolver.getClassDeclarationByName(className) }
+//                .toSet()
+//
+//        createFactoriesForClassesAnnotatedWithInjectConstructor(resolver)
+//            .plus(createFactoriesForClassesWithInjectAnnotatedConstructors(resolver))
+//            .plus(createFactoriesForClassesAnnotatedWith(resolver, ProvidesSingleton::class.qualifiedName!!))
+//            .plus(createFactoriesForClassesWithInjectAnnotatedFields(resolver))
+//            .plus(createFactoriesForClassesWithInjectAnnotatedMethods(resolver))
+//            .plus(createFactoriesForClassesAnnotatedWithScopeAnnotations(resolver, supportedAnnotationTypes))
+//            .distinctBy { target -> target.sourceClass }
+//            .forEach { target ->
+//                val factoryGenerator = FactoryGenerator(target)
+//                writeToFile(
+//                    tpCodeGenerator = factoryGenerator,
+//                    fileDescription = "Factory for type ${target.sourceClass.qualifiedName?.asString()}"
+//                )
+//
+//                if (options.verboseLogging) {
+//                    logger.info(
+//                        "%s generated class %s",
+//                        factoryGenerator.sourceClassName.toString(),
+//                        factoryGenerator.generatedClassName.toString()
+//                    )
+//                }
+//            }
 
         return emptyList()
     }

@@ -63,64 +63,64 @@ class MemberInjectorProcessor(
     processorOptions, codeGenerator, logger
 ) {
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        val injectedNodes: Sequence<KSAnnotated> =
-            resolver.getSymbolsWithAnnotation(Inject::class.qualifiedName!!)
-
-        val parentAndPropertiesToInject: Map<KSClassDeclaration, List<VariableInjectionTarget>> =
-            injectedNodes
-                .filterIsInstance<KSPropertyDeclaration>()
-                .mapNotNull { property -> property.getParentClassOrNull()?.let { parent -> parent to property } }
-                .filterNot { (parentClass, _) -> parentClass.isExcludedByFilters() }
-                .filter { (_, property) -> property.isValidInjectAnnotatedProperty() }
-                .groupBy(
-                    { (parentClass, _) -> parentClass },
-                    { (_, property) -> property.createFieldOrParamInjectionTarget() }
-                )
-
-        val parentAndMethodsToInject: Map<KSClassDeclaration, List<MethodInjectionTarget>> =
-            injectedNodes
-                .filterIsInstance<KSFunctionDeclaration>()
-                .filter { function -> function.functionKind == FunctionKind.MEMBER }
-                .filterNot { function -> function.isConstructor() }
-                .mapNotNull { function -> function.getParentClassOrNull()?.let { parent -> parent to function } }
-                .filterNot { (parentClass, _) -> parentClass.isExcludedByFilters() }
-                .filter { (_, method) -> method.isValidInjectAnnotatedMethod() }
-                .groupBy(
-                    { (parentClass, _) -> parentClass },
-                    { (_, method) ->
-                        MethodInjectionTarget(
-                            methodName = method.simpleName,
-                            isOverride = method.isOverride(),
-                            parameters = method.getParamInjectionTargetList()
-                        )
-                    }
-                )
-
-        // Generate member scopes
-        parentAndPropertiesToInject.keys
-            .plus(parentAndMethodsToInject.keys)
-            .map { sourceClass ->
-                MemberInjectorGenerator(
-                    sourceClass = sourceClass,
-                    superClassThatNeedsInjection = sourceClass.getMostDirectSuperClassWithInjectedMembers(onlyParents = true),
-                    variableInjectionTargetList = parentAndPropertiesToInject[sourceClass],
-                    methodInjectionTargetList = parentAndMethodsToInject[sourceClass]
-                )
-            }
-            .forEach { generator ->
-                writeToFile(
-                    tpCodeGenerator = generator,
-                    fileDescription = "MemberInjector for type ${generator.sourceClassName}"
-                )
-
-                if (options.verboseLogging) {
-                    logger.info(
-                        "%s generated class %s",
-                        generator.sourceClassName.toString(),
-                        generator.generatedClassName.toString()
-                    )
-                }
-            }
+//        val injectedNodes: Sequence<KSAnnotated> =
+//            resolver.getSymbolsWithAnnotation(Inject::class.qualifiedName!!)
+//
+//        val parentAndPropertiesToInject: Map<KSClassDeclaration, List<VariableInjectionTarget>> =
+//            injectedNodes
+//                .filterIsInstance<KSPropertyDeclaration>()
+//                .mapNotNull { property -> property.getParentClassOrNull()?.let { parent -> parent to property } }
+//                .filterNot { (parentClass, _) -> parentClass.isExcludedByFilters() }
+//                .filter { (_, property) -> property.isValidInjectAnnotatedProperty() }
+//                .groupBy(
+//                    { (parentClass, _) -> parentClass },
+//                    { (_, property) -> property.createFieldOrParamInjectionTarget() }
+//                )
+//
+//        val parentAndMethodsToInject: Map<KSClassDeclaration, List<MethodInjectionTarget>> =
+//            injectedNodes
+//                .filterIsInstance<KSFunctionDeclaration>()
+//                .filter { function -> function.functionKind == FunctionKind.MEMBER }
+//                .filterNot { function -> function.isConstructor() }
+//                .mapNotNull { function -> function.getParentClassOrNull()?.let { parent -> parent to function } }
+//                .filterNot { (parentClass, _) -> parentClass.isExcludedByFilters() }
+//                .filter { (_, method) -> method.isValidInjectAnnotatedMethod() }
+//                .groupBy(
+//                    { (parentClass, _) -> parentClass },
+//                    { (_, method) ->
+//                        MethodInjectionTarget(
+//                            methodName = method.simpleName,
+//                            isOverride = method.isOverride(),
+//                            parameters = method.getParamInjectionTargetList()
+//                        )
+//                    }
+//                )
+//
+//        // Generate member scopes
+//        parentAndPropertiesToInject.keys
+//            .plus(parentAndMethodsToInject.keys)
+//            .map { sourceClass ->
+//                MemberInjectorGenerator(
+//                    sourceClass = sourceClass,
+//                    superClassThatNeedsInjection = sourceClass.getMostDirectSuperClassWithInjectedMembers(onlyParents = true),
+//                    variableInjectionTargetList = parentAndPropertiesToInject[sourceClass],
+//                    methodInjectionTargetList = parentAndMethodsToInject[sourceClass]
+//                )
+//            }
+//            .forEach { generator ->
+//                writeToFile(
+//                    tpCodeGenerator = generator,
+//                    fileDescription = "MemberInjector for type ${generator.sourceClassName}"
+//                )
+//
+//                if (options.verboseLogging) {
+//                    logger.info(
+//                        "%s generated class %s",
+//                        generator.sourceClassName.toString(),
+//                        generator.generatedClassName.toString()
+//                    )
+//                }
+//            }
 
         return emptyList()
     }

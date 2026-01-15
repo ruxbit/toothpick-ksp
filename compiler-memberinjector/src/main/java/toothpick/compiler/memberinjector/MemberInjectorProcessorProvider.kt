@@ -17,15 +17,28 @@
  */
 package toothpick.compiler.memberinjector
 
+import com.google.devtools.ksp.processing.Resolver
+import com.google.devtools.ksp.processing.SymbolProcessor
 import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
 import com.google.devtools.ksp.processing.SymbolProcessorProvider
+import com.google.devtools.ksp.symbol.KSAnnotated
+
+//class MemberInjectorProcessorProvider : SymbolProcessorProvider {
+//
+//    override fun create(environment: SymbolProcessorEnvironment) =
+//        MemberInjectorProcessor(
+//            processorOptions = environment.options,
+//            logger = environment.logger,
+//            codeGenerator = environment.codeGenerator
+//        )
+//}
 
 class MemberInjectorProcessorProvider : SymbolProcessorProvider {
 
     override fun create(environment: SymbolProcessorEnvironment) =
-        MemberInjectorProcessor(
-            processorOptions = environment.options,
-            logger = environment.logger,
-            codeGenerator = environment.codeGenerator
-        )
+        object : SymbolProcessor {
+            override fun process(resolver: Resolver): List<KSAnnotated> {
+                return emptyList()
+            }
+        }
 }
