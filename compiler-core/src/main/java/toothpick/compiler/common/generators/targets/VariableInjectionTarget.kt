@@ -94,7 +94,7 @@ sealed class VariableInjectionTarget(
                     val kindParamClass = type.getInjectedType()
 
                     Provider(
-                        className = kindParamClass.toClassName(),
+                        className = kindParamClass.toRawClassName(),
                         typeName = type.toParameterizedTypeName(kindParamClass),
                         memberName = name,
                         qualifierName = qualifierName
@@ -104,7 +104,7 @@ sealed class VariableInjectionTarget(
                     val kindParamClass = type.getInjectedType()
 
                     Lazy(
-                        className = kindParamClass.toClassName(),
+                        className = kindParamClass.toRawClassName(),
                         typeName = type.toParameterizedTypeName(kindParamClass),
                         memberName = name,
                         qualifierName = qualifierName
@@ -115,7 +115,7 @@ sealed class VariableInjectionTarget(
 
         private fun createInstanceTarget(name: KSName, type: KSType, qualifierName: String?): Instance {
             return if (type.declaration is KSTypeAlias) {
-                val actualTypeClassName = type.findActualType().toClassName()
+                val actualTypeClassName = type.findActualType().toRawClassName()
                 val argumentsTypeNames = type.arguments.map { it.type!!.resolve().toTypeName() }
 
                 val typeName = if (argumentsTypeNames.isNotEmpty()) {
@@ -141,7 +141,13 @@ sealed class VariableInjectionTarget(
         }
 
         private fun KSType.toParameterizedTypeName(kindParamClass: KSType): ParameterizedTypeName =
-            toClassName().parameterizedBy(kindParamClass.toTypeName())
+            toRawClassName().parameterizedBy(kindParamClass.toTypeName())
+
+        private fun KSType.toRawClassName(): ClassName =
+            when (val typeDeclaration = declaration) {
+                is KSTypeAlias -> typeDeclaration.type.resolve().toRawClassName()
+                else -> typeDeclaration.toClassName()
+            }
 
         /**
          * Lookup both [javax.inject.Qualifier] and [javax.inject.Named] to provide the name
