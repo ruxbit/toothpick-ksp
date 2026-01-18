@@ -34,7 +34,6 @@ import com.google.devtools.ksp.symbol.KSAnnotated
 //}
 
 class MemberInjectorProcessorProvider : SymbolProcessorProvider {
-
     override fun create(environment: SymbolProcessorEnvironment) =
         object : SymbolProcessor {
             override fun process(resolver: Resolver): List<KSAnnotated> {

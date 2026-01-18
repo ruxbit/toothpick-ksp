@@ -1,5 +1,5 @@
 [versions]
-kotlinpoet = "1.18.1"
+#kotlinpoet = "1.18.1"
 #kotlinpoet = "2.2.0"
 compiletesting = "1.6.0"
 
@@ -8,14 +8,14 @@ compiletesting-kt = { module = "com.github.tschuchortdev:kotlin-compile-testing"
 compiletesting-ksp = { module = "com.github.tschuchortdev:kotlin-compile-testing-ksp", version.ref = "compiletesting" }
 inject = "javax.inject:javax.inject:1"
 junit4 = "junit:junit:4.13.2"
-kotlinpoet-core = { module = "com.squareup:kotlinpoet", version.ref = "kotlinpoet" }
-kotlinpoet-ksp = { module = "com.squareup:kotlinpoet-ksp", version.ref = "kotlinpoet" }
-ksp = "com.google.devtools.ksp:symbol-processing-api:2.0.10-1.0.24"
-#ksp = "com.google.devtools.ksp:symbol-processing-api:2.2.21-2.0.4"
-tp = "com.github.stephanenicolas.toothpick:toothpick:3.1.0"
+#kotlinpoet-core = { module = "com.squareup:kotlinpoet", version.ref = "kotlinpoet" }
+#kotlinpoet-ksp = { module = "com.squareup:kotlinpoet-ksp", version.ref = "kotlinpoet" }
+#ksp = "com.google.devtools.ksp:symbol-processing-api:2.0.10-1.0.24"
+ksp = "com.google.devtools.ksp:symbol-processing-api:2.2.21-2.0.4"
+tp = "com.github.stephanenicolas.toothpick.wb:toothpick:1.0.3"
 
 [plugins]
-kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.0.10" }
-#kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.2.21" }
+#kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.0.10" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.2.21" }
 kover = { id = "org.jetbrains.kotlinx.kover", version = "0.8.3" }
 spotless = { id = "com.diffplug.gradle.spotless", version = "6.2.0" }

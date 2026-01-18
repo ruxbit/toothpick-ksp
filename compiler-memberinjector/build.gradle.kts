@@ -6,10 +6,14 @@ plugins {
     `maven-publish`
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+tasks.withType<KotlinCompile>().configureEach {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 dependencies {
@@ -17,8 +21,8 @@ dependencies {
     api(libs.inject)
 
     implementation(libs.ksp)
-    implementation(libs.kotlinpoet.core)
-    implementation(libs.kotlinpoet.ksp)
+//    implementation(libs.kotlinpoet.core)
+//    implementation(libs.kotlinpoet.ksp)
     implementation(projects.compilerCore)
 
     testImplementation(libs.junit4)
